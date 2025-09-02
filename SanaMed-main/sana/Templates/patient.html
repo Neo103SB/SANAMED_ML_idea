@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SanaMed - Patient</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .left-side {
+      width: 20%;
+      background-color: #E6F4E6;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .right-side {
+      width: 80%;
+      padding: 20px;
+    }
+
+    .navbar {
+      background-color: #f2f2f2;
+      padding: 4px;
+    }
+
+    .navbar ul {
+      list-style-type: none;
+      margin: 10;
+      padding: 0;
+      display: flex;
+    }
+
+    .navbar li {
+      margin-right: 10px;
+    }
+
+    .navbar li:last-child {
+      margin-right: 0;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .navbar a:hover {
+      background-color: #ddd;
+    }
+
+    .folder {
+      width: 200px;
+      height: 60px;
+      background-color: #e0e0e0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .folder:hover {
+      background-color: #d0d0d0;
+    }
+
+    .folder .folder-icon {
+      font-size: 30px;
+      margin-bottom: 5px;
+    }
+
+    .folder .folder-name {
+      font-size: 18px;
+    }
+
+    .folder-content {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .folder-content .pdf {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .search-bar {
+      margin-bottom: 20px;
+    }
+
+    .search-bar input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      background-color: #82D1A7;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <ul>
+      <li><a href="Essai 1 SanaMed.html">Acceuil</a></li>
+      <li><a href="Document de synthese.html">Document de synthese</a></li>
+      <li><a href="#">Modifier</a></li>
+      <li><a href="#">?</a></li>
+    </ul>
+  </div>
+  <div class="container">
+    <div class="left-side">
+      <h1>Identite Patient</h1>
+      <div class="folder">
+        <i class="folder-icon">&#128193;</i>
+        <div class="folder-name">Patient : Jean DUPONT </div>
+        <div class="folder-content">
+         <p><a class="pdf" href="DMP Jean DUPONT/FMP1 Jean DUPONT.pdf">Fichier 1</a><br>
+          <a class="pdf" href="DMP Jean DUPONT/FMP2 Jean DUPONT.pdf">Fichier 2</a><br>
+          <a class="pdf" href="DMP Jean DUPONT/FMP3 Jean DUPONT.pdf">Fichier 3</a><br>
+          <a class="pdf" href="DMP Jean DUPONT/FMP4 Jean DUPONT.pdf">Fichier 4</a><br>
+          <a class="pdf" href="DMP Jean DUPONT/FMP5 Jean DUPONT.pdf">Fichier 5</a></p>
+        </div>
+      </div>
+      <div class="folder">
+        <i class="folder-icon">&#128193;</i>
+        <div class="folder-name">Patient : Marie MARTIN </div>
+        <div class="folder-content">
+          <p><a class="pdf" href="DMP Marie MARTIN/FMP1 Marie Martin.pdf">Fichier 1</a><br>
+          <a class="pdf" href="DMP Marie MARTIN/FMP2 Marie Martin.pdf">Fichier 2</a><br>
+          <a class="pdf" href="DMP Marie MARTIN/FMP3 Marie MARTIN.pdf">Fichier 3</a><br>
+          <a class="pdf" href="DMP Marie MARTIN/FMP4 Marie MARTIN.pdf">Fichier 4</a><br>
+          <a class="pdf" href="DMP Marie MARTIN/FMP5 Marie Martin.pdf">Fichier 5</a></p>
+        </div>
+      </div>
+      <div class="folder">
+        <i class="folder-icon">&#128193;</i>
+        <div class="folder-name">Patient : Sophie LEFEVRE</div>
+        <div class="folder-content">
+          <p><a class="pdf" href="DMP Sophie Lefèvre/FMP1 Sophie Lefèvre.pdf">Fichier 1</a><br>
+          <a class="pdf" href="DMP Sophie Lefèvre/FMP2 Sophie Lefèvre.pdf">Fichier 2</a><br>
+          <a class="pdf" href="DMP Sophie Lefèvre/FMP3 Sophie Lefèvre.pdf">Fichier 3</a><br>
+          <a class="pdf" href="DMP Sophie Lefèvre/FMP4 Sophie Lefèvre.pdf">Fichier 4</a><br>
+          <a class="pdf" href="DMP Sophie Lefèvre/FMP5 Sophie Lefèvre.pdf">Fichier 5</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="right-side">
+      <h1>Dossier Medical Patient</h1>
+      <form onsubmit="event.preventDefault(); searchDossiers();">
+        <input type="text" id="search-input" placeholder="Veuillez taper votre requête ici">
+        <button type="submit">Rechercher</button>
+      </form>
+      <ul id="search-preview"></ul>
+    </div>
+  </div>
+
+  <script>
+    var folders = document.querySelectorAll('.folder');
+
+    folders.forEach(function(folder) {
+      folder.addEventListener('click', function() {
+        var folderContent = this.querySelector('.folder-content');
+        var folderContentPlaceholder = document.getElementById('folder-content-placeholder');
+        folderContentPlaceholder.innerHTML = folderContent.innerHTML;
+      });
+    });
+
+function searchDossiers() {
+  var searchInput = document.getElementById('search-input');
+  var searchTerm = searchInput.value.toLowerCase();
+  var searchPreview = document.getElementById('search-preview');
+
+  // Clear previous results
+  searchPreview.innerHTML = '';
+
+  // Make an AJAX request to the Flask route
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/search', true);
+  xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      var pdfResults = JSON.parse(xhr.responseText);
+
+      // Iterate over the search results and display them
+      pdfResults.forEach(function(result) {
+        var previewItem = document.createElement('li');
+
+        // Create elements for title, date, and summary
+        var titleElement = document.createElement('h3');
+        var dateElement = document.createElement('p');
+        var summaryElement = document.createElement('p');
+
+        // Set the content of the elements
+        titleElement.textContent = result.title;
+        dateElement.textContent = 'Date: ' + result.date;
+        summaryElement.textContent = 'Summary: ' + result.summary;
+
+        // Append the elements to the preview item
+        previewItem.appendChild(titleElement);
+        previewItem.appendChild(dateElement);
+        previewItem.appendChild(summaryElement);
+
+        searchPreview.appendChild(previewItem);
+      });
+    }
+  };
+
+  // Send the search term as the request payload
+  xhr.send('query=' + searchTerm);
+}
+
+  </script>
+</body>
+</html>

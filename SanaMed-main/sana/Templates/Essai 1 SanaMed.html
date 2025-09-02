@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SanaMed</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .left-side {
+      width: 20%;
+      background-color: #E6F4E6;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .right-side {
+      width: 80%;
+      padding: 20px;
+    }
+
+    .navbar {
+      background-color: #f2f2f2;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-logo {
+      margin-right: 10px;
+    }
+
+    .navbar ul {
+      list-style-type: none;
+      margin: 10;
+      padding: 0;
+      display: flex;
+    }
+
+    .navbar li {
+      margin-right: 10px;
+    }
+
+    .navbar li:last-child {
+      margin-right: 0;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #333;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .navbar a:hover {
+      background-color: #ddd;
+    }
+
+    .search-bar {
+      margin-bottom: 20px;
+    }
+
+    .search-bar input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      background-color: #82D1A7;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .welcome-section {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .welcome-text {
+      margin-bottom: 20px;
+    }
+
+    .add-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .add-button button {
+      font-size: 60px;
+      background-color: #82D1A7;
+      border: none;
+      color: #fff;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      cursor: pointer;
+    }
+
+    .add-patient-text {
+      font-size: 20px;
+      color: #555;
+    }
+    .custom-image {
+        width: 250px;
+        height: 250px;
+      }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <ul>
+      <li><a href="patient.html">Patient</a></li>
+      <li><a href="Document de synthese.html">Document de synthese</a></li>
+      <li><a href="#">Tableau de bord</a></li>
+      <li><a href="#">Espace d echange</a></li>
+    </ul>
+  </div>
+  <div class="container">
+    <div class="left-side">
+      <img src="Copie de Copy of Family Medicine (6).png" alt="Logo SanaMed" class="custom-image">
+
+
+
+    </div>
+    <div class="right-side">
+      <div class="welcome-section">
+        <h1 class="welcome-text">Bienvenue !</h1>
+        <div class="add-button">
+          <button onclick="showAddForm()">+</button>
+        </div>
+        <p class="add-patient-text">Ajouter un patient</p>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Veuillez taper votre requete ici">
+        <button>Rechercher</button>
+      </div>
+      <p></p>
+    </div>
+  </div>
+  <script>
+    function showAddForm() {
+      console.log("Formulaire d'ajout affiché !");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SanaMed - Document de synthèse</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .left-side {
+            width: 20%;
+            background-color: #E6F4E6;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .right-side {
+            width: 80%;
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #f2f2f2;
+            padding: 4px;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 10;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar li {
+            margin-right: 10px;
+        }
+
+        .navbar li:last-child {
+            margin-right: 0;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+        }
+
+        .form-container {
+            background-color: #f2f2f2;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-container textarea {
+            resize: vertical;
+        }
+
+        .form-container input[type="submit"] {
+            padding: 8px 12px;
+            background-color: #82D1A7;
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.3/jspdf.umd.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById("myForm");
+
+            form.addEventListener("submit", function(event) {
+                event.preventDefault(); // Empêche la soumission du formulaire
+
+                // Récupérer les valeurs des champs du formulaire
+                const name = document.getElementById("name").value;
+                const birthdate = document.getElementById("birthdate").value;
+                const consultationDate = document.getElementById("consultationDate").value;
+                const healthStatus = document.getElementById("healthStatus").value;
+                const symptoms = document.getElementById("symptoms").value;
+                const prescription = document.getElementById("prescription").value;
+
+                // Créer un nouveau document PDF
+                const doc = new jsPDF();
+
+                // Ajouter les réponses du formulaire au PDF
+                doc.setFontSize(12);
+                doc.text(`Nom et prénom du patient: ${name}`, 10, 10);
+                doc.text(`Date de naissance: ${birthdate}`, 10, 20);
+                doc.text(`Date de consultation: ${consultationDate}`, 10, 30);
+                doc.text(`État de santé: ${healthStatus}`, 10, 40);
+                doc.text(`Symptômes: ${symptoms}`, 10, 50);
+                doc.text(`Prescription: ${prescription}`, 10, 60);
+
+                // Télécharger le fichier PDF
+                doc.save("document_de_synthese.pdf");
+            });
+        });
+    </script>
+</head>
+<body>
+<div class="navbar">
+    <ul>
+        <li><a href="Essai 1 SanaMed.html">Acceuil</a></li>
+        <li><a href="patient.html">Patient</a></li>
+        <li><a href="#">Modifier</a></li>
+        <li><a href="#">?</a></li>
+    </ul>
+</div>
+<div class="container">
+    <div class="left-side">
+        <h1>Identite Patient</h1>
+        <div class="folder">
+            <i class="folder-icon">&#128193;</i>
+            <div class="folder-name">Patient : Jean DUPONT</div>
+            <div class="folder-content">
+                <p><a class="pdf" href="sana/DMP Jean DUPONT/FMP1 Jean DUPONT.pdf">Fichier 1</a><br>
+                    <a class="pdf" href="sana/DMP Jean DUPONT/FMP2 Jean DUPONT.pdf">Fichier 2</a><br>
+                    <a class="pdf" href="sana/DMP Jean DUPONT/FMP3 Jean DUPONT.pdf">Fichier 3</a><br>
+                    <a class="pdf" href="sana/DMP Jean DUPONT/FMP4 Jean DUPONT.pdf">Fichier 4</a><br>
+                    <a class="pdf" href="sana/DMP Jean DUPONT/FMP5 Jean DUPONT.pdf">Fichier 5</a></p>
+            </div>
+        </div>
+        <div class="folder">
+            <i class="folder-icon">&#128193;</i>
+            <div class="folder-name">Patient : Marie MARTIN</div>
+            <div class="folder-content">
+                <p><a class="pdf" href="sana/DMP Marie MARTIN/FMP1 Marie Martin.pdf">Fichier 1</a><br>
+                    <a class="pdf" href="sana/DMP Marie MARTIN/FMP2 Marie Martin.pdf">Fichier 2</a><br>
+                    <a class="pdf" href="sana/DMP Marie MARTIN/FMP3 Marie MARTIN.pdf">Fichier 3</a><br>
+                    <a class="pdf" href="sana/DMP Marie MARTIN/FMP4 Marie MARTIN.pdf">Fichier 4</a><br>
+                    <a class="pdf" href="sana/DMP Marie MARTIN/FMP5 Marie Martin.pdf">Fichier 5</a></p>
+            </div>
+        </div>
+        <div class="folder">
+            <i class="folder-icon">&#128193;</i>
+            <div class="folder-name">Patient : Sophie LEFEVRE</div>
+            <div class="folder-content">
+                <p><a class="pdf" href="sana/DMP Sophie Lefèvre/FMP1 Sophie Lefèvre.pdf">Fichier 1</a><br>
+                    <a class="pdf" href="sana/DMP Sophie Lefèvre/FMP2 Sophie Lefèvre.pdf">Fichier 2</a><br>
+                    <a class="pdf" href="sana/DMP Sophie Lefèvre/FMP3 Sophie Lefèvre.pdf">Fichier 3</a><br>
+                    <a class="pdf" href="sana/DMP Sophie Lefèvre/FMP4 Sophie Lefèvre.pdf">Fichier 4</a><br>
+                    <a class="pdf" href="sana/DMP Sophie Lefèvre/FMP5 Sophie Lefèvre.pdf">Fichier 5</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="right-side">
+        <h1>Document de synthese</h1>
+        <div class="form-container">
+            <form id="myForm">
+                <label for="name">Nom et prenom du patient:</label>
+                <input type="text" id="name" name="name" required><br>
+
+                <label for="birthdate">Date de naissance:</label>
+                <input type="date" id="consultationDate" name="consultationDate" required><br><br>
+
+                <label for="consultationDate">Date de consultation:</label>
+                <input type="date" id="consultationDate" name="consultationDate" required><br><br>
+
+                <label for="healthStatus">Etat de sante:</label>
+                <input type="text" id="healthStatus" name="healthStatus" required><br>
+
+                <label for="symptoms">Symptomes:</label>
+                <textarea id="symptoms" name="symptoms" required></textarea><br>
+
+                <label for="prescription">Prescription:</label>
+                <textarea id="prescription" name="prescription" required></textarea><br>
+
+                <input type="submit" value="Telecharger">
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
